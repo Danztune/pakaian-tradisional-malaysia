@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pakaian Tradisional Malaysia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar on Every Screen -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <button id="btn-home" class="pill-btn pill-btn-navy hidden" type="button" aria-label="Utama">
+          <span class="icon-badge icon-badge--sm" aria-hidden="true">
+            <img src="assets/images/icons/home.png" alt="" draggable="false" />
+          </span>
+          <span id="txt-btn-home">Utama</span>
+        </button>
+        <div class="brand-badge" id="brand-badge">
+          <span class="icon-badge icon-badge--md" aria-hidden="true">
+            <img src="assets/images/icons/pakaian.png" alt="" draggable="false" />
+          </span>
+          <span id="txt-brand-title" class="brand-title">Pakaian Tradisional Malaysia</span>
+        </div>
+      </div>
+
+      <div class="top-bar-right">
+        <!-- Quick Sticker Book Counter Pill -->
+        <button id="btn-top-stickers" class="pill-btn pill-btn-sky" type="button">
+          <span class="icon-badge icon-badge--sm" aria-hidden="true">
+            <img src="assets/images/icons/collection.png" alt="" draggable="false" />
+          </span>
+          <span id="txt-top-stickers">Buku Stiker</span>
+          <span id="top-sticker-count" class="count-chip">0/6</span>
+        </button>
+
+        <!-- Prominent BM | BI Language Toggle -->
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+          <button id="btn-lang-bm" class="lang-btn is-active" type="button" data-lang="bm" aria-pressed="true">BM</button>
+          <button id="btn-lang-bi" class="lang-btn" type="button" data-lang="bi" aria-pressed="false">BI</button>
+        </div>
+
+        <!-- Audio Mute / Unmute Toggle (muted = dimmed icon + CSS diagonal slash) -->
+        <button id="btn-mute" class="icon-circle-btn" type="button" aria-label="Bunyi Hidup" title="Bunyi Hidup">
+          <img class="icon-img" src="assets/images/icons/sound.png" alt="" draggable="false" />
+          <span class="mute-slash" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: START SCREEN ==================== -->
+    <main id="screen-start" class="screen screen-start is-active" aria-live="polite">
+      <div class="start-card">
+        <div class="start-hero">
+          <div class="start-preview-stage" aria-hidden="true">
+            <div id="start-preview-boy" class="preview-char"></div>
+            <div id="start-preview-girl" class="preview-char"></div>
+          </div>
+
+          <div class="start-copy">
+            <h1 id="txt-start-title" class="start-title">Pakaian Tradisional Malaysia</h1>
+            <p id="txt-start-subtitle" class="start-subtitle">
+              Jom kenali dan gayakan pakaian tradisional bersama-sama!
+            </p>
+
+            <!-- Neutral 3-Swatch Skin Tone Selector (auto-hidden when real painted PNG bases are used) -->
+            <div id="skin-picker-box" class="skin-picker-box">
+              <div id="txt-skin-label" class="skin-picker-label">Pilih warna kulit watak:</div>
+              <div id="skin-swatches" class="skin-swatches" role="radiogroup" aria-labelledby="txt-skin-label"></div>
+            </div>
+
+            <div class="start-actions">
+              <button id="btn-start-play" class="cta-btn cta-primary" type="button">
+                <span class="icon-badge icon-badge--lg" aria-hidden="true">
+                  <img src="assets/images/icons/play.png" alt="" draggable="false" />
+                </span>
+                <span id="txt-btn-start" class="cta-display">Mula!</span>
+              </button>
+              <button id="btn-start-stickers" class="cta-btn cta-navy" type="button">
+                <span class="icon-badge icon-badge--lg" aria-hidden="true">
+                  <img src="assets/images/icons/collection.png" alt="" draggable="false" />
+                </span>
+                <span id="txt-btn-sticker-book">Buku Stiker</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 2: MISSION STAGE ==================== -->
+    <section id="screen-game" class="screen screen-game" aria-label="Mission Stage">
+      <!-- Sequential / Selectable 6-Mission Bar -->
+      <nav id="mission-stepper" class="mission-stepper" aria-label="Misi"></nav>
+
+      <!-- Mission Prompt Header -->
+      <div class="mission-header-card">
+        <button id="btn-replay-prompt" class="speaker-btn" type="button" aria-label="Dengar Semula">
+          <img class="icon-img speaker-icon" src="assets/images/icons/sound.png" alt="" draggable="false" />
+          <span class="audio-waves" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+
+        <div class="mission-prompt-wrap">
+          <div class="mission-meta-row">
+            <span id="mission-number-pill" class="mission-num-pill">Misi 1/6</span>
+            <span id="mission-clue-badge" class="clue-badge">
+              <span id="clue-icon-wrap" class="clue-icon-wrap" aria-hidden="true"></span>
+              <span id="clue-text" class="clue-text">Hari Raya Aidilfitri</span>
+            </span>
+          </div>
+          <h2 id="txt-mission-prompt" class="mission-prompt-text">
+            Cari dan pasangkan Baju Melayu, Sampin &amp; Songkok!
+          </h2>
+        </div>
+      </div>
+
+      <!-- Main Stage + Distractor Tray -->
+      <div class="play-grid">
+        <!-- Centered Square Character Stage (1:1) -->
+        <div class="stage-column">
+          <div id="character-stage" class="character-stage">
+            <!-- Soft Sky/Ice Radial Background (fades in on Mission Complete) -->
+            <div id="stage-motif-bg" class="festive-bg stage-festive-bg" aria-hidden="true"></div>
+
+            <!-- Festive Prop PNG behind the character (ketupat / lantern / candle) -->
+            <div id="stage-festival-prop" class="festival-prop" aria-hidden="true"></div>
+
+            <!-- Pulsing Dashed Drop Target Ring -->
+            <div class="drop-target-ring" aria-hidden="true"></div>
+
+            <!-- Character + Snapped Outfit Layers Stack (Exact 1:1 / 0,0 Alignment) -->
+            <div id="character-stack" class="character-stack">
+              <div id="layer-base" class="stack-layer layer-base"></div>
+              <div id="layers-outfits" class="layers-outfits"></div>
+            </div>
+
+            <!-- Geometric Dot + Ring Burst Layer -->
+            <div id="sparkle-layer" class="sparkle-layer" aria-hidden="true"></div>
+
+            <!-- Kind Feedback Bubble ("Cuba lagi!" / "Try again!") -->
+            <div id="feedback-bubble" class="feedback-bubble" role="status" aria-live="assertive"></div>
+          </div>
+        </div>
+
+        <!-- Distractor Clothes Tray -->
+        <aside class="tray-column" aria-label="Pilihan Pakaian">
+          <div class="tray-card-panel">
+            <div class="tray-header">
+              <div class="tray-heading-row">
+                <span class="icon-badge icon-badge--md" aria-hidden="true">
+                  <img src="assets/images/icons/pakaian.png" alt="" draggable="false" />
+                </span>
+                <h3 id="txt-tray-heading" class="tray-heading">Seret pakaian yang betul ke watak!</h3>
+              </div>
+              <div id="hint-banner" class="hint-banner hidden" role="status">
+                <span class="hint-dot" aria-hidden="true"></span>
+                <span id="txt-hint-banner">Petunjuk: Cuba pakaian yang bercahaya!</span>
+              </div>
+            </div>
+            <div id="tray-grid" class="tray-grid"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: STICKER BOOK ==================== -->
+    <section id="screen-stickers" class="screen screen-stickers" aria-label="Buku Stiker">
+      <div class="sticker-book-panel">
+        <div class="sticker-book-header">
+          <div class="sticker-title-wrap">
+            <span class="icon-badge icon-badge--xl" aria-hidden="true">
+              <img src="assets/images/icons/collection.png" alt="" draggable="false" />
+            </span>
+            <div>
+              <h2 id="txt-sticker-title" class="sticker-title">Buku Stiker Saya</h2>
+              <p id="txt-sticker-subtitle" class="sticker-subtitle">
+                Tekan stiker berwarna untuk dengar nama pakaian dan perayaannya!
+              </p>
+            </div>
+          </div>
+          <div class="sticker-header-actions">
+            <button id="btn-back-to-play" class="pill-btn pill-btn-navy pill-btn-lg" type="button">
+              <span class="icon-badge icon-badge--sm" aria-hidden="true">
+                <img src="assets/images/icons/play.png" alt="" draggable="false" />
+              </span>
+              <span id="txt-btn-back-play">Sambung Main</span>
+            </button>
+            <button id="btn-open-reset" class="pill-btn pill-btn-outline pill-btn-lg" type="button">
+              <span id="txt-btn-reset">Set Semula</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gold Progress Bar -->
+        <div class="sticker-progress-row">
+          <div id="txt-sticker-progress" class="sticker-progress-label">0 daripada 6 stiker dibuka</div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="sticker-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="all-unlocked-banner" class="all-unlocked-banner hidden">
+          <span class="icon-badge icon-badge--md" aria-hidden="true">
+            <img src="assets/images/icons/achievement.png" alt="" draggable="false" />
+          </span>
+          <span id="txt-all-unlocked">Hebat! Kamu sudah kumpul semua 6 stiker!</span>
+        </div>
+
+        <div id="sticker-grid" class="sticker-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: LEARNING REVEAL CARD ==================== -->
+    <div id="reveal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reveal-outfit-title">
+      <div class="reveal-card">
+        <div class="reveal-yay-badge">
+          <span class="icon-badge icon-badge--md" aria-hidden="true">
+            <img src="assets/images/icons/achievement.png" alt="" draggable="false" />
+          </span>
+          <span id="txt-reveal-yay">Tahniah! Stiker Baharu Dibuka!</span>
+        </div>
+
+        <div class="reveal-body">
+          <div id="reveal-preview" class="reveal-preview festive-frame"></div>
+
+          <div class="reveal-info">
+            <h2 id="reveal-outfit-title" class="reveal-outfit-title">Baju Melayu</h2>
+            <div id="reveal-outfit-alt" class="reveal-outfit-alt">Baju Melayu</div>
+
+            <div class="reveal-chips">
+              <div class="info-chip">
+                <span id="txt-reveal-community-label" class="info-chip-label">Kaum</span>
+                <span id="reveal-community-value" class="info-chip-value">Melayu (Malay)</span>
+              </div>
+              <div class="info-chip">
+                <span id="txt-reveal-celebration-label" class="info-chip-label">Perayaan</span>
+                <span id="reveal-celebration-value" class="info-chip-value">Hari Raya Aidilfitri</span>
+              </div>
+            </div>
+
+            <div class="reveal-fact-box">
+              <div id="txt-reveal-fact-label" class="reveal-fact-label">Tahukah Kamu?</div>
+              <p id="reveal-fact-text" class="reveal-fact-text"></p>
+            </div>
+
+            <div class="reveal-actions">
+              <button id="btn-reveal-audio" class="audio-replay-btn" type="button">
+                <img class="icon-img icon-img--md" src="assets/images/icons/sound.png" alt="" draggable="false" />
+                <span id="txt-btn-listen">Dengar</span>
+                <span class="audio-waves is-large" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+              </button>
+
+              <button id="btn-reveal-next" class="cta-btn cta-primary cta-compact" type="button">
+                <span id="txt-btn-next" class="cta-display">Seterusnya</span>
+                <svg class="chevron-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: RESET CONFIRMATION ==================== -->
+    <div id="reset-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="txt-reset-title">
+      <div class="confirm-card">
+        <span class="icon-badge icon-badge--xl confirm-icon" aria-hidden="true">
+          <img src="assets/images/icons/collection.png" alt="" draggable="false" />
+        </span>
+        <h3 id="txt-reset-title" class="confirm-title">Set semula semua stiker?</h3>
+        <p id="txt-reset-body" class="confirm-body">
+          Semua stiker yang dikumpul akan dipadamkan supaya kamu boleh main dari mula.
+        </p>
+        <div class="confirm-actions">
+          <button id="btn-reset-cancel" class="pill-btn pill-btn-outline pill-btn-lg" type="button">
+            <span id="txt-btn-cancel">Batal</span>
+          </button>
+          <button id="btn-reset-confirm" class="pill-btn pill-btn-navy pill-btn-lg" type="button">
+            <span id="txt-btn-confirm-reset">Ya, Set Semula</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Drag Ghost Container -->
+  <div id="drag-layer" class="drag-layer" aria-hidden="true"></div>
+
+  <!-- Classic Script Tags (Zero CORS issues when opening directly via file://) -->
+  <script src="js/data.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
